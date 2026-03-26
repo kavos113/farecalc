@@ -17,7 +17,7 @@ COPY --chown=gradle:gradle . /home/gradle/src
 
 WORKDIR /home/gradle/src
 
-RUN gradle :farecalc-api:buildFatJar :farecalc-batch:build --no-daemon
+RUN gradle :farecalc-api:buildFatJar :farecalc-batch:jar --no-daemon
 
 FROM eclipse-temurin:25 AS runtime-api
 
