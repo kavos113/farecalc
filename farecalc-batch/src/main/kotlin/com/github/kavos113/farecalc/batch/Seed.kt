@@ -44,11 +44,16 @@ fun main() {
             val stations = readLineFile(file.path)
 
             stations.zipWithNext { from, to ->
+                println("Processing section: ${from.name} to ${to.name} on line ${file.name} with distance ${to.distance - from.distance}")
+
+                val toDistance = (to.distance * 10).toInt()
+                val fromDistance = (from.distance * 10).toInt()
+
                 Section(
                     from = from.name,
                     to = to.name,
                     line = file.name,
-                    distance = to.distance - from.distance
+                    distance = toDistance - fromDistance
                 )
             }
         }
