@@ -4,7 +4,7 @@ plugins {
 }
 
 application {
-    mainClass = "com.example.kavos113.SeedKt"
+    mainClass = "com.github.kavos113.farecalc.batch.SeedKt"
 }
 
 dependencies {
@@ -16,4 +16,11 @@ tasks.jar {
     manifest {
         attributes["Main-Class"] = application.mainClass
     }
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(
+        configurations.runtimeClasspath.get().map {
+            if (it.isDirectory) it else zipTree(it)
+        }
+    )
 }
