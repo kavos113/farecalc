@@ -24,11 +24,13 @@ FROM eclipse-temurin:25 AS runtime-api
 EXPOSE 8080
 
 WORKDIR /app
-COPY --from=build /home/gradle/src/build/libs/*.jar app.jar
+COPY --from=build /home/gradle/farecalc-api/build/libs/*.jar app.jar
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
 
 FROM eclipse-temurin:25 AS runtime-batch
 
 WORKDIR /app
-COPY --from=build /home/gradle/src/build/libs/*.jar app.jar
+COPY --from=build /home/gradle/farecalc-batch/build/libs/*.jar batch.jar
+
+ENTRYPOINT ["java", "-jar", "batch.jar"]
