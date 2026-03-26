@@ -1,4 +1,4 @@
-package com.gituhb.kavos113.seed
+package com.github.kavos113.farecalc.batch
 
 data class CsvFile(
     val company: String,
@@ -16,7 +16,7 @@ object SeedData {
     val dataDir = "/data/"
 }
 
-fun seed() {
+fun main() {
     val inputStream = object {}.javaClass.getResourceAsStream(SeedData.masterFile)
         ?: throw IllegalStateException("Master file not found: ${SeedData.masterFile}")
 
@@ -38,5 +38,4 @@ fun seed() {
 
     println("Seeded ${files.size} files:")
     files.forEach { println(it) }
-
 }

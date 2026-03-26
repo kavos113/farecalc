@@ -1,4 +1,4 @@
-package com.gituhb.kavos113.repository
+package com.github.kavos113.farecalc.repository
 
 import org.neo4j.driver.AuthTokens
 import org.neo4j.driver.Driver

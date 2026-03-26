@@ -1,4 +1,4 @@
-package com.gituhb.kavos113.model
+package com.github.kavos113.farecalc.model
 
 data class Path(
     val stations: List<String>,

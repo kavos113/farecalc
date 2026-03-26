@@ -1,5 +1,6 @@
 package com.gituhb.kavos113
 
+import com.github.kavos113.farecalc.module
 import io.ktor.client.request.*
 import io.ktor.http.*
 import io.ktor.server.testing.*

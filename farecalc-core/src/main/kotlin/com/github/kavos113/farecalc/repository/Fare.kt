@@ -1,7 +1,7 @@
-package com.gituhb.kavos113.repository
+package com.github.kavos113.farecalc.repository
 
-import com.gituhb.kavos113.model.FareRequest
-import com.gituhb.kavos113.model.Path
+import com.github.kavos113.farecalc.model.FareRequest
+import com.github.kavos113.farecalc.model.Path
 
 fun getPaths(request: FareRequest): Path {
     DatabaseManager.driver.session()
