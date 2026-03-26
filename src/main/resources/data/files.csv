@@ -1,0 +1,12 @@
+company,name,path
+東急,田園都市線,tokyu/den-en-toshi.csv
+東急,池上線,tokyu/ikegami.csv
+東急,こどもの国線,tokyu/kodomonokuni.csv
+東急,目黒線,tokyu/meguro.csv
+東急,大井町線,tokyu/oimachi.csv
+東急,新横浜線,tokyu/shinyokohama.csv
+東急,多摩川線,tokyu/tamagawa.csv
+東急,東横線,tokyu/toyoko.csv
+東京メトロ,銀座線,tokyo-metro/ginza.csv
+東京メトロ,丸ノ内線,tokyo-metro/marunouchi.csv
+東京メトロ,丸ノ内線支線,tokyo-metro/marunouchi-branch.csv
