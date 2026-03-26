@@ -25,6 +25,8 @@ fun createStations(section: List<Section>) {
                 
                 MERGE (s1)-[r:CONNECTED_TO {line: section.line}]->(s2)
                 SET r.distance = section.distance
+                MERGE (s2)-[r2:CONNECTED_TO {line: section.line}]->(s1)
+                SET r2.distance = section.distance
             """.trimIndent()
 
             val data = section.map {
@@ -36,7 +38,10 @@ fun createStations(section: List<Section>) {
                 )
             }
 
-            tx.run(query, mapOf("sections" to data))
+            val result = tx.run(query, mapOf("sections" to data))
+            result.consume()
+
+            Unit
         }
     }
 }
