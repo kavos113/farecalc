@@ -1,7 +1,7 @@
 rootProject.name = "farecalc"
 
-dependencyResolutionManagement {
-    repositories {
-        mavenCentral()
-    }
-}
+include(
+    "farecalc-api",
+    "farecalc-core",
+    "farecalc-batch"    
+)
