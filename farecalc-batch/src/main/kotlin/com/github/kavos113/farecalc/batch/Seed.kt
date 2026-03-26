@@ -1,5 +1,8 @@
 package com.github.kavos113.farecalc.batch
 
+import com.github.kavos113.farecalc.repository.Section
+import com.github.kavos113.farecalc.repository.createStations
+
 data class CsvFile(
     val company: String,
     val name: String,
@@ -12,8 +15,8 @@ data class Station(
 )
 
 object SeedData {
-    val masterFile = "/data/files.csv"
-    val dataDir = "/data/"
+    const val masterFile = "/data/files.csv"
+    const val dataDir = "/data/"
 }
 
 fun main() {
@@ -36,6 +39,42 @@ fun main() {
             }
     }
 
-    println("Seeded ${files.size} files:")
-    files.forEach { println(it) }
+    val sections = files
+        .flatMap { file ->
+            val stations = readLineFile(file.path)
+
+            stations.zipWithNext { from, to ->
+                Section(
+                    from = from.name,
+                    to = to.name,
+                    line = file.name,
+                    distance = to.distance - from.distance
+                )
+            }
+        }
+
+    createStations(sections)
+}
+
+fun readLineFile(path: String): List<Station> {
+    val inputStream = object {}.javaClass.getResourceAsStream("${SeedData.dataDir}$path")
+        ?: throw IllegalStateException("Line file not found: $path")
+
+    val stations = mutableListOf<Station>()
+    inputStream.bufferedReader().use { reader ->
+        reader.lineSequence()
+            .drop(1)
+            .forEach { line ->
+                val parts = line.split(",")
+                if (parts.size == 2) {
+                    val station = Station(parts[0], parts[1].toDoubleOrNull() ?: 0.0)
+
+                    stations.add(station)
+                } else {
+                    println("Invalid line format: $line")
+                }
+            }
+    }
+
+    return stations
 }

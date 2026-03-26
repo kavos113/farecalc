@@ -6,7 +6,7 @@ data class Section(
     val from: String,
     val to: String,
     val line: String,
-    val distance: Int
+    val distance: Double
 )
 
 fun createStations(section: List<Section>) {
